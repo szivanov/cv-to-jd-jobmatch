@@ -1,6 +1,6 @@
 ---
 name: "cv-job-match"
-description: "Tailor a CV or resume to a specific job posting so it parses cleanly in ATS software, ranks well in recruiter searches and stays 100% truthful. Use whenever someone shares a job description, job link or role title together with a CV, or asks to tailor, match, optimize, score or ATS-check a resume, compare a CV to several postings, assess fit for a role, or write a cover note or application form answers."
+description: "Tailor a CV or resume to a specific job posting so it parses cleanly in ATS software, ranks well in recruiter searches and stays 100% truthful, and align a LinkedIn profile so recruiters find the person. Use whenever someone shares a job description, job link or role title together with a CV, or asks to tailor, match, optimize, score or ATS-check a resume, compare a CV to several postings, assess fit for a role, write a cover note or application form answers, or improve a LinkedIn headline, About section, skills or Open to work settings."
 ---
 
 # CV to job match
@@ -39,6 +39,7 @@ Match the depth to what was asked, because a person who wants a quick opinion sh
 - **Full tailoring** (default when a posting and a CV are both given): the whole workflow below.
 - **Single step**: only the part asked for (match table, summary rewrite, ATS format check, cover note). Keep it consistent with any earlier steps in the conversation.
 - **Several postings**: see "Several postings at once" below.
+- **LinkedIn alignment**: when the person wants recruiters to find them, asks about their LinkedIn profile, or applies to several kinds of roles, read `references/linkedin.md` and follow it. Offer it once after a full tailoring, since a CV only works where it is sent and the profile works everywhere else.
 
 Two checkpoints apply in full tailoring. After the fit verdict, stop if the verdict is "do not apply" and say why. After the text draft, get the content confirmed before producing any file, since fixing a claim in text is cheap and fixing it after layout is not.
 
@@ -231,14 +232,14 @@ When titles sit below the role: lead with scope (team size, budget, decisions ow
 - Sanitized copy on request: names of the person, employers, schools and places replaced with placeholders, bullets unchanged, for sharing in a review or a public forum.
 - Application form answers: answer knockout questions truthfully and directly. For open questions pick one concrete project and describe what the person did, how, and the result.
 - Referral note: a few lines the person can send to a contact, with the role title, requisition number and why they fit.
-- LinkedIn check: flag anything in the profile that contradicts the tailored CV.
+- LinkedIn check: flag anything in the profile that contradicts the tailored CV. For a full profile rewrite aimed at recruiter search, use `references/linkedin.md`.
 - Defence sheet: for the five or six strongest claims on the CV and for each real gap, the question an interviewer is likely to ask and the facts the person should have ready. A tailored CV is a promise about what the interview will confirm.
 - Tracker line: company, role, date, which CV version was sent, contact, status, follow-up date. Offer to keep it if the person is applying to several roles.
 - Learning loop: when the person reports back (reply, silence, rejection reason, interview questions), record it against the version that was sent. After several applications, look at which angle and which summary got replies and adjust the next ones. A stated rejection reason is the most valuable input there is, so ask for it.
 
 ## Scripts
 
-Three scripts ship with this skill in `scripts/`. They need Python 3 and `pip install python-docx` (PDF input also needs poppler's `pdftotext` or `pip install pypdf`). Run them from the skill folder. Each prints `--help`.
+Four scripts ship with this skill in `scripts/`. They need Python 3 and `pip install python-docx` (PDF input also needs poppler's `pdftotext` or `pip install pypdf`). Run them from the skill folder. Each prints `--help`.
 
 **`render_docx.py`** builds the .docx from JSON. Copy the shape of `examples/sample_cv.json`.
 ```
@@ -260,6 +261,11 @@ python scripts/check_facts.py --source base_cv.docx --source confirmed_facts.md 
 Pass `--target-title "<job title from the posting>"` when the summary names the target role. Sources and output must be in the same language, so for a CV that will be sent in another language run the check on the draft in the source language and translate afterwards. For a translated CV set `section_titles` in the JSON so the renderer writes local headings.
 
 Keep facts the person confirmed in conversation in a small `confirmed_facts.md` and pass it as a source, so the check reflects what they really said. For each flag: confirm with the person and record it, or remove it from the CV. Never silence a flag with `--allow` without that confirmation. A clean run is necessary, not sufficient. The script cannot judge whether a true-sounding sentence overstates what happened.
+
+**`check_linkedin.py`** checks a LinkedIn profile draft (JSON, see `examples/sample_linkedin.json`) against LinkedIn's field limits and against the CV. It is used by the LinkedIn module.
+```
+python scripts/check_linkedin.py linkedin.json --cv master_cv.docx
+```
 
 If scripts cannot run in the current environment, do the same three jobs by hand: build the file with the available document tools following step 7, extract its plain text and read it, and check every number and name against the sources line by line. Say in the reply that the automatic checks were not run.
 

@@ -9,6 +9,7 @@ A Claude skill that tailors a CV to a specific job posting. It is built to do th
 - **No invented facts, checked by a script.** `check_facts.py` flags every number, tool and name in the tailored CV that has no trace in the source material.
 - **Parsing verified, not assumed.** `check_parse.py` reads the finished file the way a parser does.
 - **A fixed layout that parses.** `render_docx.py` builds a single-column .docx with real headings and bullets.
+- **LinkedIn alignment.** A module that rewrites headline, About, skills and Open to work settings for recruiter search, with `check_linkedin.py` to keep the profile and the CV in agreement.
 - **Covers the awkward cases.** Overqualified candidates, career changers, executives, contractors, gaps, repeat applications, exclusion clauses in postings, regional conventions.
 
 ## Install
@@ -45,6 +46,10 @@ The files in `examples/` describe a fictional person.
 - No tool can guarantee an interview. Tailoring raises the chance of being found and read.
 - Parsers differ between vendors. A parse check pass means nothing known to break parsing was found.
 - The fact check catches new numbers and names. It cannot tell whether a sentence overstates real work, and it does not read numbers written as words.
+
+## Tests
+
+See `evals/RESULTS.md` for the blind comparison and the persona suite.
 
 ## License
 

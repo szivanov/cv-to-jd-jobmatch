@@ -1,0 +1,14 @@
+{
+  "target_titles": ["Senior Product Manager", "Product Manager"],
+  "headline": "Product Manager | Booking, checkout and payments | B2B SaaS and online travel | SQL, Mixpanel, A/B testing",
+  "about": "Product manager with 7 years on booking, checkout and payments products. I own the roadmap for the booking and payments area at Brightlane with a team of 7 engineers and 1 designer.\n\nWhat I have done:\n- Cut time to first booking from 9 days to 4 days through an onboarding redesign.\n- Introduced A/B testing on a checkout page used by 300 hotel partners, 11 tests in the first year.\n- Ran 14 customer interviews and a pricing survey before a packaging change.\n\nI work in SQL and Mixpanel daily and wrote the tracking plan for our mobile app.\n\nOpen to Senior Product Manager roles on payments, checkout or marketplace products.\n\nSkills: roadmapping, pricing research, SQL, Mixpanel, A/B testing, user interviews.",
+  "positions": [
+    {"title": "Product Manager", "company": "Brightlane", "dates": "March 2021 to Present",
+     "description": "Own the roadmap for the booking and payments area with a team of 7 engineers and 1 designer. Cut time to first booking from 9 days to 4 days. Work in SQL and Mixpanel daily."},
+    {"title": "Product Owner", "company": "Northwind Travel", "dates": "June 2017 to February 2021",
+     "description": "Owned the backlog for the partner portal used by 300 hotel partners. Introduced A/B testing on the checkout page, 11 tests in the first year."}
+  ],
+  "skills": ["SQL", "Mixpanel", "A/B Testing", "Roadmapping", "Pricing Research", "User Interviews", "Jira", "Figma"],
+  "top_skills": ["SQL", "A/B Testing", "Roadmapping"],
+  "open_to_work": {"titles": ["Senior Product Manager", "Product Manager"], "location_types": ["Remote", "Hybrid"], "locations": ["Lisbon, Portugal", "European Union"]}
+}

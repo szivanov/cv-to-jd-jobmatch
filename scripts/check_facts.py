@@ -115,6 +115,7 @@ def proper_terms(text: str) -> dict[str, str]:
     seen: dict[str, str] = {}
     for line in text.splitlines():
         prev_end = True
+        short_item = len(TOKEN.findall(line)) <= 3 and ":" not in line   # a lone skill or title on its own line
         for match in TOKEN.finditer(line):
             tok = match.group(0)
             before = line[: match.start()].rstrip()
@@ -124,7 +125,7 @@ def proper_terms(text: str) -> dict[str, str]:
             acronym = tok.isupper() and len(tok) >= 2
             camel = any(c.isupper() for c in tok[1:]) and not tok.isupper()
             digit = any(c.isdigit() for c in tok)
-            if not (acronym or camel or digit or (has_upper and not initial)):
+            if not (acronym or camel or digit or (has_upper and (not initial or short_item))):
                 continue
             if tok.lower() in STOP or tok.lower() in HEADING_WORDS:
                 continue
