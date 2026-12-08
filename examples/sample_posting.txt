@@ -1,0 +1,14 @@
+Senior Product Manager, Marketplace Payments (fictional sample posting)
+
+We run a two-sided marketplace for local services. You will own payments and payouts for
+providers, improve checkout conversion, and work with data every day.
+
+Requirements
+- 5+ years in product management on your own product
+- Experience with payments or checkout flows
+- Strong SQL and experimentation (A/B testing) skills
+- Stakeholder management with engineering, design and operations
+Nice to have
+- Marketplace experience
+- Stripe or Adyen integration experience
+- Mobile apps

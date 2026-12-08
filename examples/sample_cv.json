@@ -1,0 +1,39 @@
+{
+  "name": "Alex Morgan",
+  "contact": ["Lisbon, Portugal", "+351 910 000 000", "alex.morgan@example.com", "linkedin.com/in/alexmorgan-sample"],
+  "summary": "Product manager with 7 years on booking, checkout and payments products in B2B SaaS and online travel. Owns the roadmap for a booking and payments area with 7 engineers, works in SQL and Mixpanel daily, and introduced A/B testing on a checkout page used by 300 hotel partners.",
+  "experience": [
+    {
+      "title": "Product Manager",
+      "company": "Brightlane",
+      "location": "Lisbon, Portugal",
+      "dates": "March 2021 to Present",
+      "bullets": [
+        "Own the roadmap for the booking and payments area with a team of 7 engineers and 1 designer.",
+        "Cut time to first booking from 9 days to 4 days through an onboarding redesign.",
+        "Ran 14 customer interviews and a pricing survey before the 2023 packaging change.",
+        "Wrote the tracking plan for the mobile app and work in SQL and Mixpanel daily."
+      ]
+    },
+    {
+      "title": "Product Owner",
+      "company": "Northwind Travel",
+      "location": "Lisbon, Portugal",
+      "dates": "June 2017 to February 2021",
+      "bullets": [
+        "Introduced A/B testing on the checkout page, running 11 tests in the first year.",
+        "Owned the backlog for the partner portal used by 300 hotel partners.",
+        "Coordinated releases with QA and support across 2 time zones."
+      ]
+    }
+  ],
+  "skills": [
+    {"label": "Payments and Checkout", "items": ["Booking and payments roadmap", "Checkout A/B testing", "Pricing research"]},
+    {"label": "Data and A/B Testing", "items": ["SQL", "Mixpanel", "A/B testing", "Tracking plans"]},
+    {"label": "Delivery", "items": ["Roadmapping", "User interviews", "Jira", "Figma"]}
+  ],
+  "education": [
+    {"degree": "BSc Economics", "school": "University of Porto", "dates": "2016"}
+  ],
+  "languages": ["English (fluent)", "Portuguese (native)"]
+}
