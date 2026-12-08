@@ -19,7 +19,8 @@ So the fields that decide whether a person appears at all are: current and past 
 
 1. Target role families, one to three (for example "Head of Product", "Principal Product Manager", "Delivery Lead"). More than three and the profile says nothing clearly. If the person wants more, rank them and build around the top three.
 2. The current profile: pasted text, LinkedIn's "Save to PDF" export, or the profile open in a browser Claude can read.
-3. The evidence bank or the most complete CV.
+   When reading the profile in a browser, the main page does not show everything. Also open the skills details page, the full experience, education and certifications pages, and the Open to work details. Say at the start which of these you need, and when one will not load, ask the person to paste that part instead of guessing.
+3. The evidence bank or the most complete CV, as a file, so `check_linkedin.py` can compare the draft against it.
 4. Five to ten real postings for the target roles. They supply the titles and skills recruiters will type.
 
 ## Step 1. Build the search vocabulary

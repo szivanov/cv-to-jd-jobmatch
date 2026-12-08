@@ -9,6 +9,7 @@ A Claude skill that tailors a CV to a specific job posting. It is built to do th
 - **No invented facts, checked by a script.** `check_facts.py` flags every number, tool and name in the tailored CV that has no trace in the source material.
 - **Parsing verified, not assumed.** `check_parse.py` reads the finished file the way a parser does.
 - **A fixed layout that parses.** `render_docx.py` builds a single-column .docx with real headings and bullets.
+- **Job discovery.** Give it a CV and it builds a search profile, finds live postings on the boards where companies actually publish, opens each one to verify it, and ranks them into apply now, light pass, stretch and skip.
 - **LinkedIn alignment.** A module that rewrites headline, About, skills and Open to work settings for recruiter search, with `check_linkedin.py` to keep the profile and the CV in agreement.
 - **Covers the awkward cases.** Overqualified candidates, career changers, executives, contractors, gaps, repeat applications, exclusion clauses in postings, regional conventions.
 

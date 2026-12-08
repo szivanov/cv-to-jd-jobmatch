@@ -1,6 +1,6 @@
 ---
 name: "cv-job-match"
-description: "Tailor a CV or resume to a specific job posting so it parses cleanly in ATS software, ranks well in recruiter searches and stays 100% truthful, and align a LinkedIn profile so recruiters find the person. Use whenever someone shares a job description, job link or role title together with a CV, or asks to tailor, match, optimize, score or ATS-check a resume, compare a CV to several postings, assess fit for a role, write a cover note or application form answers, or improve a LinkedIn headline, About section, skills or Open to work settings."
+description: "Find jobs that fit a CV, tailor the CV or resume to a specific job posting so it parses cleanly in ATS software, ranks well in recruiter searches and stays 100% truthful, and align a LinkedIn profile so recruiters find the person. Use whenever someone shares a CV and asks which jobs or positions to apply to or wants open roles found, shares a job description, job link or role title together with a CV, or asks to tailor, match, optimize, score or ATS-check a resume, compare a CV to several postings, assess fit for a role, write a cover note or application form answers, or improve a LinkedIn headline, About section, skills or Open to work settings."
 ---
 
 # CV to job match
@@ -39,6 +39,7 @@ Match the depth to what was asked, because a person who wants a quick opinion sh
 - **Full tailoring** (default when a posting and a CV are both given): the whole workflow below.
 - **Single step**: only the part asked for (match table, summary rewrite, ATS format check, cover note). Keep it consistent with any earlier steps in the conversation.
 - **Several postings**: see "Several postings at once" below.
+- **Job discovery**: when the person gives a CV and asks which jobs to apply to, or asks to find open positions, read `references/job-search.md` and follow it. It builds a search profile from the CV, finds and verifies live postings, ranks them by fit, and hands the best ones to the tailoring workflow.
 - **LinkedIn alignment**: when the person wants recruiters to find them, asks about their LinkedIn profile, or applies to several kinds of roles, read `references/linkedin.md` and follow it. Offer it once after a full tailoring, since a CV only works where it is sent and the profile works everywhere else.
 
 Two checkpoints apply in full tailoring. After the fit verdict, stop if the verdict is "do not apply" and say why. After the text draft, get the content confirmed before producing any file, since fixing a claim in text is cheap and fixing it after layout is not.
