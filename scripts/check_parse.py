@@ -13,6 +13,10 @@ Usage:
 
 Exit code 1 when any FAIL is found. WARN items need a human look.
 
+Headings are recognised in English, German, French, Spanish, Italian, Dutch,
+Portuguese and Serbian. Month names are recognised in English and German; in
+other languages use MM/YYYY dates.
+
 Parsers differ between vendors, so a pass here means "nothing known to break
 parsing was found", not "every ATS will read this perfectly".
 """
@@ -33,16 +37,28 @@ from _textio import docx_body_text, pdf_text  # noqa: E402
 
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 PHONE = re.compile(r"\+?\d[\d\s().-]{7,}\d")
-MONTH = r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
-SEP = r"\s*(?:-|–|—|to|until|through)\s*"
-END = rf"(?:Present|Current|Now|Today|{MONTH}\.?\s+\d{{4}}|\d{{1,2}}/\d{{4}}|\d{{4}})"
+MONTH = (r"(?:Jan(?:uary|uar)?|Feb(?:ruary|ruar)?|Mar(?:ch)?|März|Apr(?:il)?|May|Mai|Jun(?:e|i)?|Jul(?:y|i)?|Aug(?:ust)?|"
+         r"Sep(?:t(?:ember)?)?|Oct(?:ober)?|Okt(?:ober)?|Nov(?:ember)?|Dec(?:ember)?|Dez(?:ember)?)")
+SEP = r"\s*(?:-|–|—|to|until|through|bis)\s*"
+END = rf"(?:Present|Current|Now|Today|heute|{MONTH}\.?\s+\d{{4}}|\d{{1,2}}/\d{{4}}|\d{{4}})"
 DATE_RANGE = re.compile(rf"\b({MONTH}\.?\s+\d{{4}}|\d{{1,2}}/\d{{4}}|\d{{4}}){SEP}({END})\b", re.I)
 SPLIT_WORD = re.compile(r"(?:\b[A-Za-z]\s){4,}[A-Za-z]\b")
 SECTION_NAMES = {
-    "summary": ["professional summary", "summary", "profile", "executive summary", "about"],
-    "experience": ["professional experience", "work experience", "experience", "employment history", "employment"],
-    "skills": ["core skills", "technical skills", "key skills", "skills", "core competencies"],
-    "education": ["education", "education and training", "academic background"],
+    "summary": ["professional summary", "summary", "profile", "executive summary", "about",
+                "profil", "kurzprofil", "berufsprofil", "zusammenfassung", "profil professionnel", "résumé",
+                "perfil", "perfil profesional", "resumen", "profilo", "profiel", "sažetak", "resumo"],
+    "experience": ["professional experience", "work experience", "experience", "employment history", "employment",
+                   "berufserfahrung", "beruflicher werdegang", "berufliche erfahrung",
+                   "expérience professionnelle", "expérience", "experiencia profesional", "experiencia laboral",
+                   "experiencia", "esperienza professionale", "esperienze professionali", "werkervaring",
+                   "radno iskustvo", "iskustvo", "experiência profissional"],
+    "skills": ["core skills", "technical skills", "key skills", "skills", "core competencies",
+               "kenntnisse", "fähigkeiten", "kenntnisse und fähigkeiten", "kompetenzen", "compétences",
+               "habilidades", "competencias", "competenze", "vaardigheden", "veštine", "vještine", "competências"],
+    "education": ["education", "education and training", "academic background",
+                  "ausbildung", "bildung", "bildungsweg", "studium", "formation", "éducation", "educación",
+                  "formación", "formación académica", "istruzione", "formazione", "opleiding", "obrazovanje",
+                  "educação", "formação"],
 }
 SAFE_PUNCT = set("•·–—‘’“”…€£°×→±§©®™ ")
 
@@ -61,7 +77,7 @@ def date_style(token: str) -> str:
 
 
 def year_of(token: str) -> int:
-    if re.search(r"present|current|now|today", token, re.I):
+    if re.search(r"present|current|now|today|heute", token, re.I):
         return 9999
     m = re.search(r"\d{4}", token)
     return int(m.group(0)) if m else 0
@@ -118,7 +134,7 @@ def page_count(path: Path) -> int | None:
 def find_sections(lines: list[str]) -> dict[str, int]:
     found: dict[str, int] = {}
     for i, line in enumerate(lines):
-        key = re.sub(r"[^a-z ]", "", line.lower()).strip()
+        key = re.sub(r"[^\w ]|\d", "", line.lower()).strip()
         if not key or len(key) > 40:
             continue
         for section, names in SECTION_NAMES.items():

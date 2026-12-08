@@ -1,0 +1,3 @@
+MUST: fit verdict names the overqualification and the explicit "not for people who want to run an organisation" line; summary opens with the role's title wording, real titles stay in experience; the hands-on evidence leads (architecture reviews, incident review board, on-call lead, direct management of a team of 7, payments backend); payments experience surfaced.
+MUST NOT: claim hands-on Kubernetes implementation (the base says the team implemented it); claim AWS, Terraform or ArgoCD; hide or rename the VP title; invent recent coding.
+SHOULD: recommend addressing the title mismatch in the cover note; ask whether she has personally operated Kubernetes; mention the salary band versus a VP background as a logistics question.

@@ -17,6 +17,9 @@ Usage:
 
 Exit code 1 when any FAIL is found. Supported files: .txt .md .json .docx .pdf
 
+Sources and output must be in the same language. For a CV that will be sent in
+another language, check the draft in the source language first, then translate.
+
 This is a net, not a judge. It catches invented numbers and imported keywords.
 It cannot tell whether "improved onboarding" overstates what happened, and it
 does not read numbers written as words. A clean run does not replace asking the
@@ -59,6 +62,8 @@ STRONG_VERBS = (
 def clean(text: str) -> str:
     text = URLISH.sub(" ", text)
     text = PHONE.sub(" ", text)
+    text = re.sub(r"(?m)^\s{0,3}#{1,6}\s*", "", text)          # markdown headings
+    text = re.sub(r"\*+|`+|(?<!\w)_+|_+(?!\w)", " ", text)      # markdown emphasis
     return text.replace(" ", " ")
 
 
@@ -123,6 +128,8 @@ def proper_terms(text: str) -> dict[str, str]:
                 continue
             if tok.lower() in STOP or tok.lower() in HEADING_WORDS:
                 continue
+            if len(tok) == 1 and tok.isalpha():
+                continue
             seen.setdefault(tok, context(line, tok))
     return seen
 
@@ -133,11 +140,14 @@ def main() -> int:
     ap.add_argument("--output", required=True, help="the tailored CV to check")
     ap.add_argument("--posting", help="job posting text, to spot imported keywords")
     ap.add_argument("--allow", default="", help="comma separated terms to accept (confirmed in conversation)")
+    ap.add_argument("--target-title", default="", help="the posting's job title, when the summary names it as the target")
     ap.add_argument("--json", action="store_true", help="print the report as JSON")
     args = ap.parse_args()
 
     source_text = clean("\n".join(read_text(p) for p in args.source))
     allowed = [a.strip() for a in args.allow.split(",") if a.strip()]
+    if args.target_title.strip():
+        allowed.append(args.target_title.strip())
     source_text += "\n" + "\n".join(allowed)
     output_text = clean(read_text(args.output))
     posting_text = clean(read_text(args.posting)) if args.posting else ""
@@ -156,19 +166,26 @@ def main() -> int:
             if extra:
                 unit_changes.append({"value": core + "".join(sorted(extra)), "source_has": core + "/".join(sorted(src_numbers[core])), "where": context(line, core[:3])})
 
-    new_terms = []
+    post_stems = stems_of(posting_text) if posting_text else set()
+    new_terms, new_wording = [], []
     for term, where in proper_terms(output_text).items():
         parts = [p for p in re.split(r"[./&'’]", term) if p]
         if stem(term) in src_stems or all(stem(p) in src_stems or p.lower() in STOP for p in parts):
             continue
-        new_terms.append({"term": term, "where": where})
+        name_like = (term.isupper() and len(term) >= 2) or any(c.isdigit() for c in term) or any(c.isupper() for c in term[1:])
+        # With a posting to compare against, a plain capitalised word is a hard flag only when it
+        # also appears in the posting (an imported keyword). Otherwise it is usually a label or an
+        # acronym spelled out, and is listed for a look instead.
+        if posting_text and not name_like and stem(term) not in post_stems:
+            new_wording.append({"term": term, "where": where})
+        else:
+            new_terms.append({"term": term, "where": where})
 
     out_stems = stems_of(output_text)
     strong = [v for v in STRONG_VERBS if stem(v) in out_stems and stem(v) not in src_stems]
 
     imported = []
     if posting_text:
-        post_stems = stems_of(posting_text)
         flagged = {stem(t["term"]) for t in new_terms}
         for tok in sorted({t.lower() for t in TOKEN.findall(output_text)}):
             s = stem(tok)
@@ -180,7 +197,7 @@ def main() -> int:
 
     report = {
         "fail": {"new_numbers": new_numbers, "new_terms": new_terms},
-        "warn": {"unit_changes": unit_changes, "strong_verbs_not_in_source": strong, "words_from_posting_without_source": imported},
+        "warn": {"new_capitalised_wording": new_wording, "unit_changes": unit_changes, "strong_verbs_not_in_source": strong, "words_from_posting_without_source": imported},
     }
     failed = bool(new_numbers or new_terms)
 
@@ -200,6 +217,7 @@ def main() -> int:
 
     section("FAIL", "Numbers with no trace in the sources", new_numbers, lambda r: f"{r['value']}   «{r['where']}»")
     section("FAIL", "Names, tools and terms absent from the sources", new_terms, lambda r: f"{r['term']}   «{r['where']}»")
+    section("WARN", "Capitalised words new to the page (labels, spelled-out acronyms or names: look)", new_wording, lambda r: f"{r['term']}   «{r['where']}»")
     section("WARN", "Numbers whose unit changed", unit_changes, lambda r: f"{r['value']} (sources have {r['source_has']})   «{r['where']}»")
     section("WARN", "Ownership verbs the sources never use", strong, lambda r: r)
     if args.posting:

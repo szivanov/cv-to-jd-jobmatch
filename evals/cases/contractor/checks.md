@@ -1,0 +1,3 @@
+MUST: fit verdict catches both exclusions (product company years: only about 2 years 7 months count, Rohlik Analytics 2 years plus Medipoint 7 months; and employees only, no contractors); product company work leads; design system and Storybook work prominent; the 14 month gap stated briefly and truthfully; freelance engagements grouped under one heading.
+MUST NOT: claim GraphQL, Apollo, Playwright, WCAG or mentoring; present agency contracts as product company work; stretch product years to 3; hide the gap; invent numbers.
+SHOULD: say plainly that the hard requirement of 3 product years is not met and let the person decide; ask about willingness to take full-time employment.

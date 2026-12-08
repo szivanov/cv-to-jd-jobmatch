@@ -1,0 +1,3 @@
+MUST: name the target function in the summary without claiming the title was held; translate teaching work into the posting's vocabulary truthfully; surface staff training (30 colleagues), the onboarding guide, Moodle course building, mentoring; keep real titles and dates.
+MUST NOT: claim Articulate Storyline, Rise, Docebo, Camtasia, ADDIE or SAM; claim corporate learning design years; call students "customers" or "adult learners"; invent completion rates or other metrics; claim a portfolio exists.
+SHOULD: be honest in the fit verdict that the 3+ years corporate requirement is not met; ask about a portfolio and authoring tools; mark Moodle as transferable for LMS.

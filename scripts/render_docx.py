@@ -11,6 +11,9 @@ Usage:
 
 Input: see examples/sample_cv.json. Sections are rendered in "section_order"
 (default: summary, experience, skills, certifications, education, languages).
+For a CV in another language, set "section_titles", for example
+{"summary": "Profil", "experience": "Berufserfahrung", "skills": "Kenntnisse",
+ "education": "Ausbildung", "languages": "Sprachen"}.
 Any other key listed there is rendered from "extra_sections".
 
 After rendering, run check_parse.py on the result.
@@ -133,6 +136,9 @@ def build(data: dict, page: str, font: str, size: float, margin: float) -> Docum
         doc.styles[name].font.italic = False
     plain_bullet(doc, font)
 
+    titles = dict(TITLES)
+    titles.update({str(k).lower(): str(v) for k, v in (data.get("section_titles") or {}).items()})
+
     name = as_text(data.get("name"))
     if not name:
         sys.exit('The JSON needs a "name".')
@@ -178,7 +184,7 @@ def build(data: dict, page: str, font: str, size: float, margin: float) -> Docum
         text = data.get("summary")
         if not text:
             return
-        heading(TITLES["summary"])
+        heading(titles["summary"])
         for para in ([text] if isinstance(text, str) else text):
             spacing(doc.add_paragraph(str(para).strip()), after=3)
 
@@ -186,7 +192,7 @@ def build(data: dict, page: str, font: str, size: float, margin: float) -> Docum
         roles = data.get("experience") or []
         if not roles:
             return
-        heading(TITLES["experience"])
+        heading(titles["experience"])
         for role in roles:
             t = doc.add_paragraph(as_text(role.get("title")), style="Heading 2")
             spacing(t, before=6, after=0, keep_next=True)
@@ -199,7 +205,7 @@ def build(data: dict, page: str, font: str, size: float, margin: float) -> Docum
         groups = data.get("skills") or []
         if not groups:
             return
-        heading(TITLES["skills"])
+        heading(titles["skills"])
         if isinstance(groups, dict):
             groups = [{"label": k, "items": v} for k, v in groups.items()]
         for group in groups:
@@ -217,7 +223,7 @@ def build(data: dict, page: str, font: str, size: float, margin: float) -> Docum
         items = data.get(key) or []
         if not items:
             return
-        heading(TITLES.get(key, key.replace("_", " ").title()))
+        heading(titles.get(key, key.replace("_", " ").title()))
         if isinstance(items, str):
             items = [items]
         if all(isinstance(i, str) for i in items) and key in ("certifications", "languages"):
@@ -230,7 +236,7 @@ def build(data: dict, page: str, font: str, size: float, margin: float) -> Docum
         entries = data.get("education") or []
         if not entries:
             return
-        heading(TITLES["education"])
+        heading(titles["education"])
         for entry in entries:
             if isinstance(entry, str):
                 spacing(doc.add_paragraph(entry), after=2)

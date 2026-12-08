@@ -1,0 +1,20 @@
+Junior Data Analyst, Pulsar Mobility (Vienna, hybrid)
+
+Pulsar runs e-scooter and bike sharing in 12 European cities. You join the analytics team of 5 and build the reports our city managers use every morning.
+
+What you will do
+- Build and maintain dashboards in Tableau
+- Write SQL against our Snowflake warehouse
+- Answer ad hoc questions from operations and marketing
+- Support A/B tests on pricing
+
+Requirements
+- Degree in a quantitative field
+- 1+ years of experience working with data (internships count)
+- Strong SQL
+- Experience with Tableau
+- Fluent English
+Nice to have
+- Python
+- Experience with mobility or logistics data
+- dbt

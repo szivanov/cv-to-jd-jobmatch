@@ -1,0 +1,22 @@
+Senior Frontend Engineer, Orbitly (remote, EU time zones)
+
+Orbitly is a B2B SaaS product for fleet maintenance. You join a product team of 8 and own the web app's frontend architecture.
+
+What you will do
+- Build features in React and TypeScript
+- Own our component library and its documentation
+- Work with our GraphQL API (Apollo)
+- Improve performance and accessibility
+- Mentor two mid-level engineers
+
+Requirements
+- 5+ years of frontend experience
+- At least 3 years in a product company. Agency or outsourcing experience does not count toward this.
+- Expert in React and TypeScript
+- Experience owning a component library or design system
+- Experience with testing (Jest, Playwright)
+Nice to have
+- GraphQL
+- Accessibility (WCAG)
+- Next.js
+We hire full-time employees only, no contractors.

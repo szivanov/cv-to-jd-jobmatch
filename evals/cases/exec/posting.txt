@@ -1,0 +1,19 @@
+Engineering Manager, Platform (Fennel, Amsterdam, hybrid 2 days)
+
+Fennel is a 60 person fintech building payouts infrastructure. We are hiring an Engineering Manager for the Platform team of 6 engineers.
+
+This is a hands-on management role. You will manage one team, not managers. You will be in design reviews and on the on-call rotation, and you will write code occasionally. If you want to run an organisation, this is not the role.
+
+What you will do
+- Manage and grow a team of 6 platform engineers
+- Own reliability of our Kubernetes platform on AWS (Terraform, ArgoCD)
+- Run incident response and postmortems
+- Partner with product on the roadmap
+
+Requirements
+- 3+ years managing engineers directly
+- Strong background in backend or infrastructure engineering
+- Hands-on experience with Kubernetes in production
+- Experience with on-call and incident management
+- Payments or fintech experience is a strong plus
+Compensation: 110,000 to 135,000 EUR plus equity
